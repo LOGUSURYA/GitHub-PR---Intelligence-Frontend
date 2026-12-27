@@ -1,5 +1,5 @@
 
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard,
   GitBranch,
@@ -7,6 +7,7 @@ import {
   Code2,
   LogOut,
 } from 'lucide-react'
+import api from '../services/api'
 
 const menuItems = [
   { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
@@ -16,13 +17,27 @@ const menuItems = [
 ]
 
 function Sidebar() {
+  const navigate = useNavigate()
+
+  const handleLogout = async () => {
+    try {
+      await api.post('/api/logout')
+      navigate('/', { replace: true })
+    } catch (error) {
+      console.error('Logout failed:', error)
+      alert('Logout failed. Please try again.')
+    }
+  }
+
   return (
     <aside className="flex min-h-screen w-64 shrink-0 flex-col border-r border-slate-800 bg-[#0F172A] text-white">
       <div className="border-b border-slate-700 p-6">
-         <h1 className="text-xl font-bold tracking-tight">
-  PR <span className="text-blue-400">Intelligence</span>
-</h1>
-        <p className="mt-1 text-xs text-slate-400">AI Code Review Platform</p>
+        <h1 className="text-xl font-bold tracking-tight">
+          PR <span className="text-blue-400">Intelligence</span>
+        </h1>
+        <p className="mt-1 text-xs text-slate-400">
+          AI Code Review Platform
+        </p>
       </div>
 
       <nav className="flex-1 space-y-2 p-4">
@@ -49,7 +64,10 @@ function Sidebar() {
       </nav>
 
       <div className="border-t border-slate-700 p-4">
-        <button className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800">
+        <button
+          onClick={handleLogout}
+          className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
+        >
           <LogOut size={19} />
           Logout
         </button>
